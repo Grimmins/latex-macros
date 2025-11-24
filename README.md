@@ -21,3 +21,7 @@ To use the Quantum & Lambda LaTeX bundle in your document, include the following
 lambda & zxcoecke are independent packages, so you can use either or both as needed.
 but math is a dependency for both.
 
+All is not optimal yet, so please report any issues you encounter.
+Any contributions to improve the packages are welcome!
+In particular, Coeckes commands that take operators are not optimal because they take coeckesOp as input instead of just names. This is due to Dagger.
+For now, it's a bit ugly, but I'm working on the next version :)
