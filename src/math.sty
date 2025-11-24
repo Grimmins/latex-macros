@@ -1,0 +1,78 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{math}[2025/11/03 v1.0 Math Macros]
+
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{mathtools}
+\RequirePackage{xstring}
+\RequirePackage{xparse}
+
+% --- Ensembles usuels ---
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+% --- Opérateurs ---
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\IdM}[1]{\operatorname{I_{#1}}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\proj}[1]{|#1\rangle\!\langle#1|}
+\newcommand{\norme}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\tensor}[2]{#1 \otimes #2}
+
+% --- Dirac notation ---
+\newcommand{\fixdash}[1]{%
+    \StrSubstitute{#1}{-}{--}[\temp]%
+    \temp
+}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\ketbra}[2]{|\text{\fixdash{#1}}\rangle\!\langle\text{\fixdash{#2}}|}
+\newcommand{\expect}[1]{\langle #1 \rangle}
+
+% --- Espaces vectoriels ---
+\newcommand{\Hh}{\mathcal{H}}
+\newcommand{\Uop}{\mathcal{U}}
+\newcommand{\Density}{\mathcal{D}(\Hh)}
+
+% --- Matrices / vecteurs ---
+\newcommand{\colvecNhelper}[1]{#1 \\}
+\NewDocumentCommand{\colvecN}{>{\SplitList{,}}m}{%
+    \begin{pmatrix}
+        \ProcessList{#1}{\colvecNhelper}
+    \end{pmatrix}
+}
+
+\newcommand{\matN}[1]{%
+    \begin{pmatrix}
+    #1
+    \end{pmatrix}%
+}
+
+\newcommand{\bmat}[4]{%
+    \left(\begin{array}{c|c}
+    #1 & #2 \\
+    \hline
+    #3 & #4
+    \end{array}\right)
+}
+
+\newcommand{\colvec}[2]{\colvecN{#1,#2}}
+\newcommand{\rowvec}[2]{\begin{pmatrix} #1 & #2 \end{pmatrix}}
+\newcommand{\matp}[4]{\matN{#1 & #2 \\ #3 & #4}}
+
+\newcommand{\id}{\matp{1}{0}{0}{1}}
+\newcommand{\xgate}{\matp{0}{1}{1}{0}}
+\newcommand{\ygate}{\matp{0}{-i}{i}{0}}
+\newcommand{\zgate}{\matp{1}{0}{0}{-1}}
+\newcommand{\hgate}{\frac{1}{\sqrt{2}}\matp{1}{1}{1}{-1}}
+
+% Transforms
+\newcommand{\trans}[1]{{#1}^{\mathsf T}}
+\newcommand{\adj}[1]{{#1}^{\dagger}}

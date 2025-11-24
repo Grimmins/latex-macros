@@ -1,0 +1,11 @@
+*.aux
+*.log
+*.toc
+*.out
+*.pdf
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.idea/
+out
+latex-macros.iml

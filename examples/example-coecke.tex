@@ -1,0 +1,105 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\usepackage{tikz}
+\usetikzlibrary{calc, shapes.geometric}
+
+\usepackage{../src/zxcoecke}
+
+\renewcommand{\coeckescale}{0.6} % Facteur à baisser ou augmenter selon la taille désirée
+
+\title{Demo des notations Coecke / ZX}
+\date{}
+\begin{document}
+    \maketitle
+
+    \section*{1. Objets Coecke de base}
+
+    \[
+        \ketcoecke{v}, \quad
+        \bracoecke{v}, \quad
+    \]
+
+    \[
+        \ketstarcoecke{v}, \quad
+        \ketTcoecke{v}
+    \]
+
+    \section*{2. Braket Coecke}
+
+    \[
+        \braketcoecke{a}{b}
+    \]
+
+    \section*{3. Ketbra Coecke}
+
+    \[
+        \ketbracoecke{a}{b}
+    \]
+
+    \section*{4. Opérateurs Coecke}
+
+    \[
+        \CoeckeOp{A}, \qquad
+        \CoeckeOpDag{A}
+    \]
+
+    \section*{5. Combinaisons opérateur-ket}
+
+    \[
+        \CoeckOpKet{A}{i}
+    \]
+
+    \section*{6. Combinaisons opérateur-opérateur}
+
+    \[
+        \CoeckOpOp{\CoeckeOp{A}}{\CoeckeOp{B}}
+    \]
+
+    \section*{7. Combinaisons op-op-ket}
+
+    \[
+        \CoeckOpOpKet{\CoeckeOp{A}}{\CoeckeOp{C}}{\ketcoecke{i}}
+    \]
+
+    \section*{8. BK–KB et B–Op–K}
+
+    \[
+        \CoeckeBKKB{\braketcoecke{i}{j}}{\ketbracoecke{i}{j}}
+    \]
+
+    \[
+        \CoeckeBOpK{b}{\CoeckeOp{M}}{k}
+    \]
+
+    \section*{9. Exemple complet}
+
+    \begin{align*}
+    (\CoeckeOp{A} \otimes \CoeckeOp{B})(\CoeckeOp{C} \otimes \CoeckeOp{D})(\ketcoecke{i} \otimes \ketcoecke{j}) \\
+        = (\CoeckeOp{A} \otimes \CoeckeOp{B})\bigl(\CoeckOpKet{C}{i} \otimes \CoeckOpKet{D}{j}\bigr) \\
+        \text{...}
+    \end{align*}
+
+    \section*{10. Exemple complet}
+
+    \begin{align*}
+        \sum_{i j} \sum_{i' j'}
+        \CoeckeBOpK{j}{\CoeckeOpDag{A}}{i}\;
+        \CoeckeBOpK{j'}{\CoeckeOpDag{B}}{i'}\;
+        (\ketbracoecke{j}{i} \otimes \ketbracoecke{j'}{i'})
+    \end{align*}
+
+    \section*{11. Exemple complet}
+
+    \begin{align*}
+    (\ketbracoecke{+}{0} + \ketbracoecke{-}{1})
+    (\ketbracoecke{+}{0} + \ketbracoecke{-}{1})
+        &=
+        \CoeckeBKKB{\braketcoecke{0}{+}}{\ketbracoecke{+}{0}}
+        +
+        \CoeckeBKKB{\braketcoecke{0}{-}}{\ketbracoecke{+}{1}} \\
+    \end{align*}
+
+\end{document}

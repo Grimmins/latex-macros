@@ -1,0 +1,193 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{zxcoecke}[2025/11/03 v1.0 ZX-calculus & Coecke diagrams]
+
+\RequirePackage{tikz}
+\usetikzlibrary{calc, shapes.geometric}
+\RequirePackage{xparse}
+\RequirePackage{xstring}
+\RequirePackage{zx-calculus}
+
+% SCALE FACTOR
+\newcommand{\coeckescale}{1}
+
+% POLYGON SYM
+\newcommand{\PolySym}[3]{%
+    \begin{tikzpicture}[baseline={(current bounding box.center)}, scale=\coeckescale]
+
+    \pgfmathsetmacro{\L}{2.96}
+    \pgfmathsetmacro{\h}{1.28}
+    \pgfmathsetmacro{\MV}{0.08}
+    \pgfmathsetmacro{\MD}{1.35}
+
+    \def\xs{1}
+    \def\ys{1}
+
+    \IfStrEq{#2}{x}{\def\ys{-1}}{}
+    \IfStrEq{#2}{y}{\def\xs{-1}}{}
+    \IfStrEq{#2}{xy}{\def\xs{-1}\def\ys{-1}}{}
+
+    \begin{scope}[xscale=\xs, yscale=\ys]
+
+    \coordinate (V) at (0,0.3);
+    \coordinate (A) at (-\L/2,-\MV);
+    \coordinate (B) at (0,\h-\MV);
+    \coordinate (M) at (0,-\MV);
+    \coordinate (D) at (\MD,-\MV);
+    \pgfmathsetmacro{\tAD}{(\L/2 + \MD)/\L}
+    \pgfmathsetmacro{\yC}{-\MV + 4*\h*(1-\tAD)}
+    \coordinate (C) at (\MD,\yC);
+
+    \node at (V) {$#1$};
+    \draw[very thick] (A)--(B)--(C)--(D)--cycle;
+
+    \IfStrEq{#3}{true}{\draw[thick] (M)--(0,-0.5);}{}
+
+    \end{scope}
+
+    \end{tikzpicture}%
+}
+
+\newcommand{\PolySymOp}[2]{
+    \begin{tikzpicture}[baseline={(current bounding box.center)}, scale=\coeckescale]
+
+% constantes (échelle naturelle)
+    \pgfmathsetmacro{\AB}{2.44}
+    \pgfmathsetmacro{\AD}{2.96}
+    \pgfmathsetmacro{\BC}{3.36}
+    \pgfmathsetmacro{\CD}{2.48}
+
+    \def\xs{1}
+    \def\ys{1}
+
+    \IfStrEq{#2}{x}{%
+        \def\ys{-1}%
+    }{}
+
+    \IfStrEq{#2}{y}{%
+        \def\xs{-1}%
+    }{}
+
+    \IfStrEq{#2}{xy}{%
+        \def\xs{-1}\def\ys{-1}%
+    }{}
+
+    % dessin symétrisé
+    \begin{scope}[xscale=\xs, yscale=\ys]
+
+    % coordonnées
+    \coordinate (V) at (\AD/2,\AB/2);
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (0,\AB);
+    \coordinate (C) at (\BC,\AB);
+    \coordinate (D) at (\AD,0);
+    \coordinate (M1) at (\AD/2,0);
+    \coordinate (M2) at (\AD/2,\AB);
+
+    % dessin
+    \node at (V) {$#1$};
+    \draw[very thick] (A)--(B)--(C)--(D)--cycle;
+    \draw[thick] (M1)--(\AD/2,-0.5);
+    \draw[thick] (M2)--(\AD/2,\AB+0.5);
+    \end{scope}
+
+    \end{tikzpicture}
+}
+
+% KET/BRA variations
+
+% KET |v> (axes x et y)
+\newcommand{\ketcoecke}[1]{\PolySym{#1}{xy}{true}}
+\newcommand{\ketcoeckeF}[1]{\PolySym{#1}{xy}{false}}
+
+% BRA <v| (axe y)
+\newcommand{\bracoecke}[1]{\PolySym{#1}{y}{true}}
+\newcommand{\bracoeckeF}[1]{\PolySym{#1}{y}{false}}
+
+% ket conjugué |v>*  (axe x)
+\newcommand{\ketstarcoecke}[1]{\PolySym{#1}{x}{true}}
+\newcommand{\ketstarcoeckeF}[1]{\PolySym{#1}{x}{false}}
+
+% ket transpose |v>T
+\newcommand{\ketTcoecke}[1]{\PolySym{#1}{none}{true}}
+\newcommand{\ketTcoeckeF}[1]{\PolySym{#1}{none}{false}}
+
+\newcommand{\braketcoecke}[2]{%
+    \begin{tikzpicture}[baseline={(current bounding box.center)}, scale=\coeckescale]
+
+% === BRA en haut ===
+    \begin{scope}
+    \node (bra) at (0,0) {\bracoeckeF{#1}};
+    \draw[thick] (-0.07,0.6) -- (-0.07,1.2);
+    \end{scope}
+
+    % === KET en bas : même x, mais on le colle juste en dessous ===
+    \begin{scope}[yshift=-1.28cm] % à ajuster S’IL LE FAUT
+    \node (ket) at (0,0) {\ketcoeckeF{#2}};
+    \draw[thick] (-0.07,-0.6) -- (-0.07,-1.2);
+    \end{scope}
+
+    \end{tikzpicture}%
+}
+
+\newcommand{\ketbracoecke}[2]{%
+    \begin{tikzpicture}[baseline={(current bounding box.center)}, scale=\coeckescale]
+
+% === BRA en haut ===
+    \begin{scope}
+    \node (bra) at (0,0) {\ketcoecke{#1}};
+    \end{scope}
+
+    % === KET en bas : même x, mais on le colle juste en dessous ===
+    \begin{scope}[yshift=-1.75cm] % à ajuster S’IL LE FAUT
+    \node (ket) at (0,0) {\bracoecke{#2}};
+    \end{scope}
+
+    \end{tikzpicture}%
+}
+
+\newcommand{\CoeckeBKKB}[2]{%
+    \begin{tikzpicture}[baseline={(current bounding box.center)}, scale=\coeckescale]
+    \node (b) at (0,0)   {#2};
+    \node (a) at (0.005,3.3) {#1};
+%    \draw[very thick] (b) -- (a);
+    \end{tikzpicture}
+}
+
+\newcommand{\CoeckeBOpK}[3]{
+    \begin{tikzpicture}[baseline={(current bounding box.center)}, scale=\coeckescale]
+    \node (k) at (0,0)   {\ketcoecke{#3}};
+    \node (o) at (0.15,2.1) {#2};
+    \node (b) at (0,4.2) {\bracoecke{#1}};
+%    \draw[very thick] (b) -- (a);
+    \end{tikzpicture}
+}
+
+\newcommand{\CoeckeOp}[1]{\PolySymOp{#1}{none}}
+
+\newcommand{\CoeckeOpDag}[1]{\PolySymOp{#1}{x}}
+
+\newcommand{\CoeckOpKet}[2]{%
+    \begin{tikzpicture}[baseline={(current bounding box.center)}, scale=\coeckescale]
+    \node (b) at (0,0)   {\ketcoecke{#2}};
+    \node (a) at (0.15,2.1) {\CoeckeOp{#1}};
+%    \draw[very thick] (b) -- (a);
+    \end{tikzpicture}
+}
+
+\newcommand{\CoeckOpOp}[2]{%
+    \begin{tikzpicture}[baseline={(current bounding box.center)}, scale=\coeckescale]
+    \node (b) at (0,0)   {#2};
+    \node (a) at (0,3) {#1};
+%    \draw[very thick] (b) -- (a);
+    \end{tikzpicture}
+}
+
+\newcommand{\CoeckOpOpKet}[3]{%
+    \begin{tikzpicture}[baseline={(current bounding box.center)}, scale=\coeckescale]
+    \node (b) at (0,0)   {#3};
+    \node (a) at (0.15,2.1) {#2};
+    \node (c) at (0.15,5) {#1};
+%    \draw[very thick] (b) -- (a);
+    \end{tikzpicture}
+}
+

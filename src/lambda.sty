@@ -1,0 +1,89 @@
+\RequirePackage{amsmath}
+\newcommand{\lam}{\lambda}
+\newcommand{\lterm}[2]{\lambda #1.\,#2}
+\newcommand{\app}[2]{#1\,#2}
+\newcommand{\subst}[3]{#1\{#2 \gets #3\}}
+\newcommand{\fv}[1]{\mathsf{fv}(#1)}
+\newcommand{\bv}[1]{\mathsf{bv}(#1)}
+
+% Substitutions composées
+\newcommand{\substs}[4]{#1\{#2 \gets #3,\, #4\}}
+\newcommand{\abs}[2]{\lambda\,#1.\,#2}
+\newcommand{\appl}[2]{#1\,#2}
+\newcommand{\applp}[2]{\paren{#1}\,\paren{#2}}
+
+% Réductions et équivalences
+\newcommand{\red}{\;\rightarrow\;}
+\newcommand{\redn}[1]{\;\rightarrow^{#1}\;}
+\newcommand{\reds}{\;\rightarrow^{*}\;}
+\newcommand{\redl}{\;\leftarrow\;}
+\newcommand{\redln}[1]{\;\leftarrow^{#1}\;}
+\newcommand{\redls}{\;\leftarrow^{*}\;}
+\newcommand{\redb}{\;\rightarrow_\beta\;}
+\newcommand{\redbs}{\;\rightarrow^{*}_{\beta}\;}
+\newcommand{\rede}{\;\rightarrow_\eta\;}
+\newcommand{\eqb}{\;\equiv_\beta\;}
+\newcommand{\eqbe}{\;\equiv_{\beta\eta}\;}
+\newcommand{\eb}{\;=_{\beta}\;}
+\newcommand{\ebs}{\;=^{*}_{\beta}\;}
+
+\newcommand{\DefBox}[2]{%
+    \begin{tcolorbox}[colframe=black!60, colback=white, boxrule=0.8pt, title=\textbf{#1}]
+    #2
+    \end{tcolorbox}
+}
+
+\newcommand{\FVdef}{
+    \DefBox{Definition of free variables}{
+        \[
+            \begin{array}{rcl}
+                \fv{x} &=& \{x\} \\
+                \fv{\lterm{x}{t}} &=& \fv{t} \setminus \{x\} \\
+                \fv{\app{t_1}{t_2}} &=& \fv{t_1} \cup \fv{t_2}
+            \end{array}
+        \]
+    }
+}
+
+\newcommand{\SUBSTdef}{
+    \DefBox{Definition of substitution}{
+        \[
+            \begin{array}{rcl}
+                \subst{y}{x}{u} &=&
+                \begin{cases}
+                    u & \text{if } y = x \\
+                    y & \text{else}
+                \end{cases} \\[1em]
+                \subst{\app{t_1}{t_2}}{x}{u} &=&
+                \subst{t_1}{x}{u}\;\subst{t_2}{x}{u} \\[1em]
+                \subst{\lterm{y}{t}}{x}{u} &=&
+                \begin{cases}
+                    \lterm{y}{t} & \text{if } y = x,\\
+                    \lterm{y}{\subst{t}{x}{u}} & \text{if } y \neq x \text{ and } y \notin \fv{u},\\
+                    \lterm{z}{\subst{\subst{t}{y}{z}}{x}{u}} & \text{else, with } z \text{ free.}
+                \end{cases}
+            \end{array}
+        \]
+    }
+}
+
+\newcommand{\CRprop}{
+    \DefBox{Church-Rosser property (CR)}{
+        \[
+            \text{If } t_1 \eb t_2 \\
+            \text{ then there is $u$ such that } \\
+            t_1 \redbs u \text{ and } t_2 \redbs u
+        \]
+    }
+}
+
+\newcommand{\ConfProp}{
+    \DefBox{Confluence property (Conf)}{
+        \[
+            \forall t, u, v \text{,  } \\
+            t \reds u \text{ and } t \reds v \\
+            \implies \exists w \text{,  } \\
+            u \reds w \text{ and } v \reds w
+        \]
+    }
+}
